@@ -184,7 +184,8 @@
    "low_quarter": 80000.0,
    "median_pay": 105000.0,
    "high_quarter": 115000.0,
-   "median_pay_all_listings": 103730.0
+   "median_pay_all_listings": 103730.0,
+   "median_pay_without_repeats": 95465.0
   },
   {
    "role": "Data scientist",
@@ -193,7 +194,8 @@
    "low_quarter": 90240.0,
    "median_pay": 96000.0,
    "high_quarter": 109304.0,
-   "median_pay_all_listings": 103730.0
+   "median_pay_all_listings": 103730.0,
+   "median_pay_without_repeats": 96000.0
   },
   {
    "role": "Data engineer",
@@ -202,7 +204,8 @@
    "low_quarter": 84192.0,
    "median_pay": 95025.0,
    "high_quarter": 105040.0,
-   "median_pay_all_listings": 110000.0
+   "median_pay_all_listings": 110000.0,
+   "median_pay_without_repeats": 107120.0
   },
   {
    "role": "Business intelligence",
@@ -211,7 +214,8 @@
    "low_quarter": 82625.0,
    "median_pay": 94775.0,
    "high_quarter": 99572.0,
-   "median_pay_all_listings": 83200.0
+   "median_pay_all_listings": 83200.0,
+   "median_pay_without_repeats": 83200.0
   },
   {
    "role": "Database and architecture",
@@ -220,7 +224,8 @@
    "low_quarter": 85280.0,
    "median_pay": 91520.0,
    "high_quarter": 94640.0,
-   "median_pay_all_listings": 90969.0
+   "median_pay_all_listings": 90969.0,
+   "median_pay_without_repeats": 90500.0
   },
   {
    "role": "Data analyst",
@@ -229,7 +234,8 @@
    "low_quarter": 79280.0,
    "median_pay": 91437.0,
    "high_quarter": 94978.0,
-   "median_pay_all_listings": 89471.0
+   "median_pay_all_listings": 89471.0,
+   "median_pay_without_repeats": 82661.0
   },
   {
    "role": "Other data role",
@@ -238,7 +244,8 @@
    "low_quarter": 67340.0,
    "median_pay": 78000.0,
    "high_quarter": 93392.0,
-   "median_pay_all_listings": 70252.0
+   "median_pay_all_listings": 70252.0,
+   "median_pay_without_repeats": 69581.0
   }
  ],
  "by_province": [

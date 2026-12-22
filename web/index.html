@@ -128,15 +128,15 @@ fetch("data.json").then((r) => r.json()).then((d) => {
   $("t-month").innerHTML = table(["Month", "Data postings", "All postings", "Per 1,000", "3 month"],
     months.map((m) => [monthName(m.month), n(m.data_postings), n(m.all_postings), m.per_1000, m.per_1000_3m]));
 
-  const eng = d.pay_by_role.find((r) => r.role === "Data engineer");
-  $("pay-note").textContent = `Partner boards put the same wide wage range on hundreds of postings in different cities. It looks like a default, not an offer. Using every listing, the middle pay for a data engineer is ${money(eng.median_pay_all_listings)}. Using only employers who posted directly, it is ${money(eng.median_pay)}.`;
+  const sci = d.pay_by_role.find((r) => r.role === "Data scientist");
+  $("pay-note").textContent = `Partner boards put the same wide wage range on hundreds of postings in different cities. It looks like a default, not an offer. For data scientists, the middle pay is ${money(sci.median_pay_all_listings)} using every listing and ${money(sci.median_pay_without_repeats)} once ranges that appear 20 or more times are removed. Direct employer postings give ${money(sci.median_pay)}. Direct postings also bunch at $43 to $45 an hour, mostly in database jobs, and the file does not say why.`;
   const values = roles.flatMap((r) => [r.median_pay, r.median_pay_all_listings]);
   const lo = Math.floor(Math.min(...values) / 1e4) * 1e4, hi = Math.ceil(Math.max(...values) / 1e4) * 1e4;
   const at = (v) => 100 * (v - lo) / (hi - lo);
   $("pay").innerHTML = roles.map((r) => `<div class="row" data-tip="${esc(r.role)}: direct ${money(r.median_pay)} from ${n(r.with_pay)} postings, every listing ${money(r.median_pay_all_listings)}"><span>${esc(r.role)}</span><span class="track dots"><span class="dot" style="left:${at(r.median_pay_all_listings)}%;background:var(--b)"></span><span class="dot" style="left:${at(r.median_pay)}%;background:var(--a)"></span></span><span>${money(r.median_pay)}</span></div>`).join("") +
     `<div class="row soft"><span></span><span style="display:flex;justify-content:space-between"><span>${money(lo)}</span><span>${money(hi)}</span></span><span></span></div>`;
-  $("t-pay").innerHTML = table(["Role", "Postings", "With employer pay", "Lower quarter", "Middle", "Upper quarter", "Middle, every listing"],
-    d.pay_by_role.map((r) => [r.role, n(r.postings), n(r.with_pay), money(r.low_quarter), money(r.median_pay), money(r.high_quarter), money(r.median_pay_all_listings)]));
+  $("t-pay").innerHTML = table(["Role", "Postings", "With employer pay", "Lower quarter", "Middle", "Upper quarter", "Middle, every listing", "Middle, repeats removed"],
+    d.pay_by_role.map((r) => [r.role, n(r.postings), n(r.with_pay), money(r.low_quarter), money(r.median_pay), money(r.high_quarter), money(r.median_pay_all_listings), money(r.median_pay_without_repeats)]));
   $("t-rep").innerHTML = table(["Occupation code", "Hourly range", "Postings", "Cities", "From partner boards"],
     d.repeated_ranges.map((r) => [r.noc, `$${r.pay_min} to $${r.pay_max}`, n(r.postings), n(r.cities), r.partner_pct + "%"]));
 
