@@ -36,6 +36,7 @@ table{border-collapse:collapse;margin-top:8px;width:100%}
 th,td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 .limits{border-left:4px solid var(--b)}
+@media (max-width:560px){.row{grid-template-columns:1fr 56px}.row>span:first-child{grid-column:1/-1;margin-bottom:-6px}.row.soft>span:first-child{display:none}}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 9px;border-radius:6px;font-size:13px;display:none;z-index:2}
 </style>
 </head>
@@ -113,13 +114,13 @@ fetch("data.json").then((r) => r.json()).then((d) => {
   ].map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join("");
 
   $("share-note").textContent = `Data postings per 1,000 postings, three month average. It was ${first.per_1000_3m} in the three months to ${monthName(first.month)} and ${last.per_1000_3m} in the three months to ${monthName(last.month)}. It moved up and down in between.`;
-  const W = 760, H = 240, L = 30, B = 24, top = Math.ceil(Math.max(...months.map((m) => m.per_1000_3m)));
+  const narrow = innerWidth < 560, W = narrow ? 340 : 760, H = narrow ? 220 : 240, L = 30, B = 24, top = Math.ceil(Math.max(...months.map((m) => m.per_1000_3m)));
   const x = (i) => L + i * (W - L - 12) / (months.length - 1), y = (v) => H - B - v * (H - B - 10) / top;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of data postings per 1,000 postings by month">`;
   for (let v = 0; v <= top; v++) svg += `<line x1="${L}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
   svg += `<polyline fill="none" stroke="var(--a)" stroke-width="2.5" points="${months.map((m, i) => x(i) + "," + y(m.per_1000_3m)).join(" ")}"/>`;
   months.forEach((m, i) => {
-    if (i % 6 === 0) svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? "middle" : "start"}">${monthName(m.month)}</text>`;
+    if (i % (narrow ? 12 : 6) === 0) svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? "middle" : "start"}">${monthName(m.month)}</text>`;
     svg += `<rect x="${x(i) - 15}" y="0" width="30" height="${H - B}" fill="transparent" data-tip="${monthName(m.month)}: ${m.per_1000_3m} per 1,000 (three months), ${n(m.data_postings)} data postings that month"/>`;
   });
   svg += `<circle cx="${x(months.length - 1)}" cy="${y(last.per_1000_3m)}" r="4.5" fill="var(--a)"/></svg>`;
