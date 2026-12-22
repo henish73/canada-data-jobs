@@ -38,3 +38,7 @@ Job Bank is one board and not the whole market. Partner board postings carry no 
 ## Licence of the data
 
 Contains information licensed under the Open Government Licence, Canada.
+
+## A warning about November 2026
+
+That month holds 9,261 partner board rows titled 'information technology (IT) analyst' whose original titles read like 'Remote Video Specialist (...)', almost all first posted on 27 November, spread over 750 cities. They look like bulk posts. They are not counted as data jobs, but they are in the total used for the share per 1,000 postings. Without them the 1.56 figure for the three months to November 2026 would be about 1.68.
