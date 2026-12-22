@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data jobs in Canada, from 23 months of Job Bank postings | Henish Patel</title>
+<meta name="description" content="What Job Bank postings say about data jobs in Canada: share of all postings, employer pay, province and experience asked.">
+<style>
+:root{color-scheme:light;--page:#f6f5f2;--card:#fcfcfb;--ink:#141413;--soft:#57564f;--line:#e4e2dc;--a:#2a78d6;--b:#eb6834}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#121211;--card:#1a1a19;--ink:#f2f1ec;--soft:#b4b2a9;--line:#33322f;--a:#3987e5;--b:#d95926}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:8px 0}
+a{color:var(--a)}
+.soft{color:var(--soft);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats b{display:block;font-size:30px}
+.row{display:grid;grid-template-columns:minmax(110px,200px) 1fr 76px;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:14px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--a);border-radius:0 4px 4px 0}
+.track.dots::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid var(--line)}
+.dot{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+svg{width:100%;height:auto;display:block;margin-top:12px}
+svg text{fill:var(--soft);font-size:11px}
+details{margin-top:14px;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin-top:8px;width:100%}
+th,td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.limits{border-left:4px solid var(--b)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 9px;border-radius:6px;font-size:13px;display:none;z-index:2}
+</style>
+</head>
+<body>
+<main>
+  <p class="soft">Henish Patel · SQL, DuckDB, Python · Open data</p>
+  <h1>What Canada's Job Bank says about data jobs, and what it gets wrong</h1>
+  <p id="lead">Loading the numbers...</p>
+  <div class="stats" id="stats"></div>
+
+  <section class="limits">
+    <h2>Read this first</h2>
+    <p>Job Bank is one job board run by the government. It is not the whole market. Many large employers post elsewhere, and most data postings here are copied in from partner boards with less detail. The file has no skills column, so this page says nothing about skills.</p>
+  </section>
+
+  <section>
+    <h2>Data jobs as a share of all postings</h2>
+    <p class="soft" id="share-note"></p>
+    <div id="line"></div>
+    <details><summary>Show the table</summary><div class="scroll" id="t-month"></div></details>
+  </section>
+
+  <section>
+    <h2>Pay looks different once you remove the repeated ranges</h2>
+    <p id="pay-note"></p>
+    <div class="key"><span><i style="background:var(--a)"></i>Direct employer postings</span><span><i style="background:var(--b)"></i>Every listing, as downloaded</span></div>
+    <div id="pay"></div>
+    <p class="soft">Middle yearly pay. Hourly pay is multiplied by 2,080. Figures under $25,000 or over $300,000 are left out.</p>
+    <details><summary>Show the table</summary><div class="scroll" id="t-pay"></div></details>
+    <details><summary>The repeated ranges</summary><div class="scroll" id="t-rep"></div></details>
+  </section>
+
+  <section>
+    <h2>Where the postings are</h2>
+    <p class="soft">Share of data postings by province or territory, top eight.</p>
+    <div id="prov"></div>
+    <details><summary>Show the table</summary><div class="scroll" id="t-prov"></div></details>
+  </section>
+
+  <section>
+    <h2>Experience asked</h2>
+    <p id="exp-note"></p>
+    <div id="exp"></div>
+  </section>
+
+  <section>
+    <h2>How it was built</h2>
+    <p>Python downloads the monthly files. DuckDB runs six short SQL files: one cleans and labels the postings, five answer one question each. Four tests check the months, the row counts and the pay rule.</p>
+    <p><a href="data_jobs.csv" download>Download the filtered postings (CSV)</a></p>
+    <p class="soft">Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence, Canada</a>. Source: <a href="https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072">Job postings advertised on Job Bank</a>. Built by <a href="https://about.henishp.com">Henish Patel</a>.</p>
+  </section>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const n = (v) => v == null ? "-" : Math.round(v).toLocaleString("en-CA");
+const money = (v) => v == null ? "-" : "$" + Math.round(v / 1000) + "k";
+const monthName = (m) => new Date(m + "-15").toLocaleDateString("en-CA", {month: "short", year: "numeric"});
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const table = (head, rows) => "<table><tr>" + head.map((h) => "<th>" + h + "</th>").join("") + "</tr>" +
+  rows.map((r) => "<tr>" + r.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>";
+const bars = (rows, label, value, text, tip) => {
+  const max = Math.max(...rows.map(value));
+  return rows.map((r) => `<div class="row" data-tip="${esc(tip(r))}"><span>${esc(label(r))}</span><span class="track"><span class="fill" style="width:${100 * value(r) / max}%"></span></span><span>${text(r)}</span></div>`).join("");
+};
+
+fetch("data.json").then((r) => r.json()).then((d) => {
+  const s = d.summary, months = d.by_month, roles = d.pay_by_role.filter((r) => r.with_pay >= 10 && r.role !== "Other data role");
+  const first = months[2], last = months[months.length - 1];
+  $("lead").textContent = `I went through ${n(s.all_postings)} postings from ${monthName(s.first_month)} to ${monthName(s.last_month)} and found ${n(s.postings)} data jobs. The pay column cannot be used as it comes.`;
+  $("stats").innerHTML = [
+    [n(s.postings), "data postings"],
+    [money(s.median_pay), `middle pay, from ${n(s.with_pay)} direct employer postings`],
+    [Math.round(100 * s.from_partner_boards / s.postings) + "%", "copied in from partner boards"],
+  ].map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join("");
+
+  $("share-note").textContent = `Data postings per 1,000 postings, three month average. It was ${first.per_1000_3m} in the three months to ${monthName(first.month)} and ${last.per_1000_3m} in the three months to ${monthName(last.month)}. It moved up and down in between.`;
+  const W = 760, H = 240, L = 30, B = 24, top = Math.ceil(Math.max(...months.map((m) => m.per_1000_3m)));
+  const x = (i) => L + i * (W - L - 12) / (months.length - 1), y = (v) => H - B - v * (H - B - 10) / top;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of data postings per 1,000 postings by month">`;
+  for (let v = 0; v <= top; v++) svg += `<line x1="${L}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  svg += `<polyline fill="none" stroke="var(--a)" stroke-width="2.5" points="${months.map((m, i) => x(i) + "," + y(m.per_1000_3m)).join(" ")}"/>`;
+  months.forEach((m, i) => {
+    if (i % 6 === 0) svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? "middle" : "start"}">${monthName(m.month)}</text>`;
+    svg += `<rect x="${x(i) - 15}" y="0" width="30" height="${H - B}" fill="transparent" data-tip="${monthName(m.month)}: ${m.per_1000_3m} per 1,000 (three months), ${n(m.data_postings)} data postings that month"/>`;
+  });
+  svg += `<circle cx="${x(months.length - 1)}" cy="${y(last.per_1000_3m)}" r="4.5" fill="var(--a)"/></svg>`;
+  $("line").innerHTML = svg;
+  $("t-month").innerHTML = table(["Month", "Data postings", "All postings", "Per 1,000", "3 month"],
+    months.map((m) => [monthName(m.month), n(m.data_postings), n(m.all_postings), m.per_1000, m.per_1000_3m]));
+
+  const eng = d.pay_by_role.find((r) => r.role === "Data engineer");
+  $("pay-note").textContent = `Partner boards put the same wide wage range on hundreds of postings in different cities. It looks like a default, not an offer. Using every listing, the middle pay for a data engineer is ${money(eng.median_pay_all_listings)}. Using only employers who posted directly, it is ${money(eng.median_pay)}.`;
+  const values = roles.flatMap((r) => [r.median_pay, r.median_pay_all_listings]);
+  const lo = Math.floor(Math.min(...values) / 1e4) * 1e4, hi = Math.ceil(Math.max(...values) / 1e4) * 1e4;
+  const at = (v) => 100 * (v - lo) / (hi - lo);
+  $("pay").innerHTML = roles.map((r) => `<div class="row" data-tip="${esc(r.role)}: direct ${money(r.median_pay)} from ${n(r.with_pay)} postings, every listing ${money(r.median_pay_all_listings)}"><span>${esc(r.role)}</span><span class="track dots"><span class="dot" style="left:${at(r.median_pay_all_listings)}%;background:var(--b)"></span><span class="dot" style="left:${at(r.median_pay)}%;background:var(--a)"></span></span><span>${money(r.median_pay)}</span></div>`).join("") +
+    `<div class="row soft"><span></span><span style="display:flex;justify-content:space-between"><span>${money(lo)}</span><span>${money(hi)}</span></span><span></span></div>`;
+  $("t-pay").innerHTML = table(["Role", "Postings", "With employer pay", "Lower quarter", "Middle", "Upper quarter", "Middle, every listing"],
+    d.pay_by_role.map((r) => [r.role, n(r.postings), n(r.with_pay), money(r.low_quarter), money(r.median_pay), money(r.high_quarter), money(r.median_pay_all_listings)]));
+  $("t-rep").innerHTML = table(["Occupation code", "Hourly range", "Postings", "Cities", "From partner boards"],
+    d.repeated_ranges.map((r) => [r.noc, `$${r.pay_min} to $${r.pay_max}`, n(r.postings), n(r.cities), r.partner_pct + "%"]));
+
+  $("prov").innerHTML = bars(d.by_province, (r) => r.province, (r) => r.share_pct, (r) => r.share_pct + "%", (r) => `${r.province}: ${n(r.postings)} postings`);
+  $("t-prov").innerHTML = table(["Province or territory", "Postings", "Share", "Middle employer pay"],
+    d.by_province.map((r) => [r.province, n(r.postings), r.share_pct + "%", money(r.median_pay)]));
+
+  const early = d.experience.slice(0, 3).reduce((t, r) => t + r.postings, 0);
+  $("exp-note").textContent = `Only ${n(s.with_experience)} of the ${n(s.postings)} data postings say how much experience they want. Of those, ${Math.round(100 * early / s.with_experience)}% accept less than one year.`;
+  $("exp").innerHTML = bars(d.experience, (r) => r.experience, (r) => r.postings, (r) => r.share_pct + "%", (r) => `${r.experience}: ${n(r.postings)} postings`);
+}).catch(() => { $("lead").textContent = "The numbers did not load. Reload the page."; });
+
+const tip = $("tip");
+document.addEventListener("pointermove", (e) => {
+  const el = e.target.closest("[data-tip]");
+  if (!el) { tip.style.display = "none"; return; }
+  tip.textContent = el.dataset.tip;
+  tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = (e.clientY + 16) + "px";
+});
+</script>
+</body>
+</html>

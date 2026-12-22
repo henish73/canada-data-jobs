@@ -1,0 +1,40 @@
+# Data jobs in Canada, from Job Bank open data
+
+Live page: https://jobs.henishp.com
+
+**Question:** what does a data job posted on Canada's Job Bank look like (where, pay, experience asked), and how has its share changed since January 2025?
+
+**What I found:** the pay column cannot be used as downloaded. Partner job boards attach one wide wage range to hundreds of postings, which moves the middle pay for data engineers from about 95k (direct employer postings) to 110k (every listing).
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python src/fetch.py     # about 1 GB into data/raw
+python src/build.py     # writes web/data.json and web/data_jobs.csv
+python -m pytest tests
+python -m http.server 8000 -d web
+```
+
+## What is a data job here
+
+NOC 21211 (data scientists) or 21223 (database analysts and data administrators), or a title containing data analyst, data engineer, data scientist, data analytics, business intelligence, reporting analyst, Power BI, BI developer, BI analyst or database analyst. NOC 21222 is left out because it is mostly general IT analyst postings.
+
+## SQL
+
+| File | Question |
+|---|---|
+| sql/01_postings.sql | Which postings are data jobs, what role, what pay |
+| sql/02_by_month.sql | Share of all postings, with a three month window |
+| sql/03_pay_by_role.sql | Middle pay by role, direct against every listing |
+| sql/04_by_province.sql | Where the postings are |
+| sql/05_experience.sql | Experience asked |
+| sql/06_repeated_ranges.sql | The wage ranges that repeat |
+
+## Limits
+
+Job Bank is one board and not the whole market. Partner board postings carry no experience field. The data has no skills column. Treating a repeated range as a default is my reading of the pattern; the file does not say how partner boards fill it.
+
+## Licence of the data
+
+Contains information licensed under the Open Government Licence, Canada.

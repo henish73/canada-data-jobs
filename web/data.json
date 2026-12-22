@@ -1,0 +1,365 @@
+{
+ "summary": {
+  "postings": 3382,
+  "with_pay": 638,
+  "median_pay": 91520.0,
+  "median_pay_all_listings": 95680.0,
+  "with_experience": 639,
+  "from_partner_boards": 2743,
+  "pay_left_out": 33,
+  "unique_ids": 3382,
+  "first_month": "2025-01",
+  "last_month": "2026-11",
+  "all_postings": 1379092.0,
+  "months": 23
+ },
+ "by_month": [
+  {
+   "month": "2025-01",
+   "data_postings": 415,
+   "all_postings": 101570,
+   "per_1000": 4.09,
+   "per_1000_3m": 4.09
+  },
+  {
+   "month": "2025-02",
+   "data_postings": 328,
+   "all_postings": 94240,
+   "per_1000": 3.48,
+   "per_1000_3m": 3.79
+  },
+  {
+   "month": "2025-03",
+   "data_postings": 265,
+   "all_postings": 87785,
+   "per_1000": 3.02,
+   "per_1000_3m": 3.55
+  },
+  {
+   "month": "2025-04",
+   "data_postings": 147,
+   "all_postings": 68653,
+   "per_1000": 2.14,
+   "per_1000_3m": 2.95
+  },
+  {
+   "month": "2025-05",
+   "data_postings": 169,
+   "all_postings": 70284,
+   "per_1000": 2.4,
+   "per_1000_3m": 2.56
+  },
+  {
+   "month": "2025-06",
+   "data_postings": 161,
+   "all_postings": 68793,
+   "per_1000": 2.34,
+   "per_1000_3m": 2.3
+  },
+  {
+   "month": "2025-07",
+   "data_postings": 94,
+   "all_postings": 58692,
+   "per_1000": 1.6,
+   "per_1000_3m": 2.14
+  },
+  {
+   "month": "2025-08",
+   "data_postings": 90,
+   "all_postings": 56776,
+   "per_1000": 1.59,
+   "per_1000_3m": 1.87
+  },
+  {
+   "month": "2025-09",
+   "data_postings": 107,
+   "all_postings": 58310,
+   "per_1000": 1.84,
+   "per_1000_3m": 1.67
+  },
+  {
+   "month": "2025-10",
+   "data_postings": 150,
+   "all_postings": 53724,
+   "per_1000": 2.79,
+   "per_1000_3m": 2.06
+  },
+  {
+   "month": "2025-11",
+   "data_postings": 124,
+   "all_postings": 42191,
+   "per_1000": 2.94,
+   "per_1000_3m": 2.47
+  },
+  {
+   "month": "2025-12",
+   "data_postings": 149,
+   "all_postings": 38075,
+   "per_1000": 3.91,
+   "per_1000_3m": 3.16
+  },
+  {
+   "month": "2026-01",
+   "data_postings": 118,
+   "all_postings": 51178,
+   "per_1000": 2.31,
+   "per_1000_3m": 2.97
+  },
+  {
+   "month": "2026-02",
+   "data_postings": 132,
+   "all_postings": 44176,
+   "per_1000": 2.99,
+   "per_1000_3m": 2.99
+  },
+  {
+   "month": "2026-03",
+   "data_postings": 152,
+   "all_postings": 49746,
+   "per_1000": 3.06,
+   "per_1000_3m": 2.77
+  },
+  {
+   "month": "2026-04",
+   "data_postings": 133,
+   "all_postings": 53616,
+   "per_1000": 2.48,
+   "per_1000_3m": 2.83
+  },
+  {
+   "month": "2026-05",
+   "data_postings": 93,
+   "all_postings": 49961,
+   "per_1000": 1.86,
+   "per_1000_3m": 2.47
+  },
+  {
+   "month": "2026-06",
+   "data_postings": 97,
+   "all_postings": 55091,
+   "per_1000": 1.76,
+   "per_1000_3m": 2.04
+  },
+  {
+   "month": "2026-07",
+   "data_postings": 105,
+   "all_postings": 51999,
+   "per_1000": 2.02,
+   "per_1000_3m": 1.88
+  },
+  {
+   "month": "2026-08",
+   "data_postings": 87,
+   "all_postings": 53799,
+   "per_1000": 1.62,
+   "per_1000_3m": 1.8
+  },
+  {
+   "month": "2026-09",
+   "data_postings": 115,
+   "all_postings": 52368,
+   "per_1000": 2.2,
+   "per_1000_3m": 1.94
+  },
+  {
+   "month": "2026-10",
+   "data_postings": 73,
+   "all_postings": 59130,
+   "per_1000": 1.23,
+   "per_1000_3m": 1.66
+  },
+  {
+   "month": "2026-11",
+   "data_postings": 78,
+   "all_postings": 58935,
+   "per_1000": 1.32,
+   "per_1000_3m": 1.56
+  }
+ ],
+ "pay_by_role": [
+  {
+   "role": "AI and machine learning",
+   "postings": 304,
+   "with_pay": 45,
+   "low_quarter": 80000.0,
+   "median_pay": 105000.0,
+   "high_quarter": 115000.0,
+   "median_pay_all_listings": 103730.0
+  },
+  {
+   "role": "Data scientist",
+   "postings": 550,
+   "with_pay": 51,
+   "low_quarter": 90240.0,
+   "median_pay": 96000.0,
+   "high_quarter": 109304.0,
+   "median_pay_all_listings": 103730.0
+  },
+  {
+   "role": "Data engineer",
+   "postings": 270,
+   "with_pay": 50,
+   "low_quarter": 84192.0,
+   "median_pay": 95025.0,
+   "high_quarter": 105040.0,
+   "median_pay_all_listings": 110000.0
+  },
+  {
+   "role": "Business intelligence",
+   "postings": 52,
+   "with_pay": 14,
+   "low_quarter": 82625.0,
+   "median_pay": 94775.0,
+   "high_quarter": 99572.0,
+   "median_pay_all_listings": 83200.0
+  },
+  {
+   "role": "Database and architecture",
+   "postings": 868,
+   "with_pay": 287,
+   "low_quarter": 85280.0,
+   "median_pay": 91520.0,
+   "high_quarter": 94640.0,
+   "median_pay_all_listings": 90969.0
+  },
+  {
+   "role": "Data analyst",
+   "postings": 1270,
+   "with_pay": 166,
+   "low_quarter": 79280.0,
+   "median_pay": 91437.0,
+   "high_quarter": 94978.0,
+   "median_pay_all_listings": 89471.0
+  },
+  {
+   "role": "Other data role",
+   "postings": 68,
+   "with_pay": 25,
+   "low_quarter": 67340.0,
+   "median_pay": 78000.0,
+   "high_quarter": 93392.0,
+   "median_pay_all_listings": 70252.0
+  }
+ ],
+ "by_province": [
+  {
+   "province": "Ontario",
+   "postings": 1819,
+   "share_pct": 53.9,
+   "median_pay": 92500.0
+  },
+  {
+   "province": "Québec",
+   "postings": 729,
+   "share_pct": 21.6,
+   "median_pay": 82500.0
+  },
+  {
+   "province": "British Columbia",
+   "postings": 255,
+   "share_pct": 7.6,
+   "median_pay": 93080.0
+  },
+  {
+   "province": "Alberta",
+   "postings": 237,
+   "share_pct": 7.0,
+   "median_pay": 92560.0
+  },
+  {
+   "province": "Saskatchewan",
+   "postings": 100,
+   "share_pct": 3.0,
+   "median_pay": 89440.0
+  },
+  {
+   "province": "Nova Scotia",
+   "postings": 94,
+   "share_pct": 2.8,
+   "median_pay": 73991.0
+  },
+  {
+   "province": "New Brunswick",
+   "postings": 70,
+   "share_pct": 2.1,
+   "median_pay": 70720.0
+  },
+  {
+   "province": "Manitoba",
+   "postings": 41,
+   "share_pct": 1.2,
+   "median_pay": 85370.0
+  }
+ ],
+ "experience": [
+  {
+   "experience": "No experience",
+   "postings": 25,
+   "share_pct": 3.9
+  },
+  {
+   "experience": "1 to less than 7 months",
+   "postings": 25,
+   "share_pct": 3.9
+  },
+  {
+   "experience": "7 months to less than 1 year",
+   "postings": 28,
+   "share_pct": 4.4
+  },
+  {
+   "experience": "1 year to less than 2 years",
+   "postings": 178,
+   "share_pct": 27.9
+  },
+  {
+   "experience": "2 years to less than 3 years",
+   "postings": 160,
+   "share_pct": 25.0
+  },
+  {
+   "experience": "3 years to less than 5 years",
+   "postings": 99,
+   "share_pct": 15.5
+  },
+  {
+   "experience": "5 years or more",
+   "postings": 124,
+   "share_pct": 19.4
+  }
+ ],
+ "repeated_ranges": [
+  {
+   "noc": "21211",
+   "pay_min": 30.0,
+   "pay_max": 69.74,
+   "postings": 241,
+   "cities": 13,
+   "partner_pct": 100.0
+  },
+  {
+   "noc": "21211",
+   "pay_min": 29.74,
+   "pay_max": 64.9,
+   "postings": 196,
+   "cities": 10,
+   "partner_pct": 100.0
+  },
+  {
+   "noc": "21211",
+   "pay_min": 26.0,
+   "pay_max": 78.0,
+   "postings": 90,
+   "cities": 16,
+   "partner_pct": 100.0
+  },
+  {
+   "noc": "21223",
+   "pay_min": 25.0,
+   "pay_max": 61.03,
+   "postings": 64,
+   "cities": 9,
+   "partner_pct": 100.0
+  }
+ ]
+}
