@@ -1,6 +1,6 @@
 # Data jobs in Canada, from Job Bank open data
 
-Live page: https://jobs.henishp.com
+Live page: https://henishp.com/data/jobs/
 
 **Question:** what does a data job posted on Canada's Job Bank look like (where, pay, experience asked), and how has its share changed since January 2025?
 
