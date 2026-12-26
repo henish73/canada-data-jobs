@@ -4,7 +4,7 @@ Live page: https://henishp.com/data/jobs/
 
 **Question:** what does a data job posted on Canada's Job Bank look like (where, pay, experience asked), and how has its share changed since January 2025?
 
-**What I found:** the pay column cannot be used as downloaded. Partner job boards attach one wide wage range to hundreds of postings, which lifts the middle pay for data scientists from about 96k (repeated ranges removed, and also direct employer postings) to 104k (every listing).
+**What I found:** the pay column cannot be used as downloaded. Partner job boards copy in most of the ads, and many carry the same wide wage range. For data engineers, the middle pay is about 110k with every listing and 95k with direct employer postings only. That gap held up when whole pay ranges were resampled (95% range 4k to 30k). Data scientists show a gap too, 104k against 96k, but it could be luck (3k below zero to 13k above), so it is not claimed as a finding.
 
 ## Run it
 
